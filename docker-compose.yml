@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      # Define um subdiretório para os dados para evitar conflitos de diretório não vazio
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ${DATA_PATH}:/var/lib/postgresql/data
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    name: ${NETWORK_NAME}
+    external: true
