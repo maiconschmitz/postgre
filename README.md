@@ -1,6 +1,8 @@
-# Servidor PostgreSQL com Docker
+# PostgreSQL com Docker Compose
 
-Este projeto facilita a execução de um servidor PostgreSQL utilizando Docker e Docker Compose, com configuração via variáveis de ambiente.
+Este repositório, `postgresql`, contém a configuração Docker Compose para executar
+a imagem oficial `postgres:15-alpine`. Ele não constrói uma imagem própria.
+As opções do servidor são definidas por variáveis de ambiente.
 
 ## Pré-requisitos
 
